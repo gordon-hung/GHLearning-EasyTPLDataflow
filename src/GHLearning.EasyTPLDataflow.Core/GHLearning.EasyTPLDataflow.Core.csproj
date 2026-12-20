@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\GHLearning.EasyTPLDataflow.SharedKernel\GHLearning.EasyTPLDataflow.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <!-- MediatR 13 起改為商業授權，固定使用最後的 Apache-2.0 版本 12.5.0，請勿升級主版本 -->
+    <PackageReference Include="MediatR" Version="12.5.0" />
+    <PackageReference Include="System.Reactive" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GHLearning.EasyTPLDataflow.Core\GHLearning.EasyTPLDataflow.Core.csproj" />
+    <ProjectReference Include="..\GHLearning.EasyTPLDataflow.SharedKernel\GHLearning.EasyTPLDataflow.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

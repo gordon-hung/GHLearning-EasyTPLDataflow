@@ -75,11 +75,12 @@ internal class BroadcastBlockDataflowHandler(
 				PropagateCompletion = true
 			};
 
-			async Task SendMessageAsync(ICommunicationService service, DataflowMessage message, CancellationToken cancellationToken)
+			// 管線由所有請求共用，不可沿用第一個請求的 CancellationToken
+			async Task SendMessageAsync(ICommunicationService service, DataflowMessage message)
 			{
 				try
 				{
-					await service.SendMessageAsync(message, cancellationToken).ConfigureAwait(false);
+					await service.SendMessageAsync(message, CancellationToken.None).ConfigureAwait(false);
 				}
 				catch (Exception ex)
 				{
@@ -93,9 +94,9 @@ internal class BroadcastBlockDataflowHandler(
 				return new ActionBlock<DataflowMessage>(action);
 			}
 
-			var facebookActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(facebookService, msg, cancellationToken));
-			var lineActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(lineService, msg, cancellationToken));
-			var telegramActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(telegramService, msg, cancellationToken));
+			var facebookActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(facebookService, msg));
+			var lineActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(lineService, msg));
+			var telegramActionBlock = CreateActionBlock((DataflowMessage msg) => SendMessageAsync(telegramService, msg));
 
 			// BroadcastBlock來直接連接
 			var broadcastMessageBlock = new BroadcastBlock<DataflowMessage>(msg => msg);

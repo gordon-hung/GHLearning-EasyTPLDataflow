@@ -123,6 +123,31 @@ public sealed class DataflowHandlerTests : IAsyncDisposable
 		await ((IAsyncDisposable)sut).DisposeAsync();
 	}
 
+	[Theory]
+	[InlineData(Dataflows.BroadcastBlock)]
+	[InlineData(Dataflows.BatchBlock)]
+	[InlineData(Dataflows.BatchTimerBlock)]
+	[InlineData(Dataflows.BatchRXBlock)]
+	public async Task Cancelled_First_Request_Does_Not_Cancel_Delivery(Dataflows dataflow)
+	{
+		var tokens = new ConcurrentQueue<CancellationToken>();
+		_facebookService.SendMessageAsync(Arg.Any<DataflowMessage>(), Arg.Any<CancellationToken>())
+			.Returns(x =>
+			{
+				tokens.Enqueue(x.Arg<CancellationToken>());
+				return Task.CompletedTask;
+			});
+		var sut = _services.GetRequiredKeyedService<IDataflowHandler>(dataflow);
+		using var firstRequest = new CancellationTokenSource();
+		await sut.HandlerAsync(new DataflowMessage("first", "first"), firstRequest.Token);
+		await firstRequest.CancelAsync();
+
+		await PostUntilDeliveredAsync(sut, _line);
+		await WaitAsync(() => !tokens.IsEmpty);
+
+		Assert.All(tokens, x => Assert.False(x.IsCancellationRequested));
+	}
+
 	private static void Record(ICommunicationService service, ConcurrentQueue<DataflowMessage> channel)
 		=> service.SendMessageAsync(Arg.Any<DataflowMessage>(), Arg.Any<CancellationToken>())
 			.Returns(x =>

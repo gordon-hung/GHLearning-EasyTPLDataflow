@@ -1,5 +1,7 @@
 # ghlearning-easytpldataflow
 
+[![.NET](https://github.com/gordon-hung/ghlearning-easytpldataflow/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easytpldataflow/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easytpldataflow/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-easytpldataflow)
+
 **English** | [繁體中文](README.zh-TW.md)
 
 A Web API that demonstrates the **TPL Dataflow** library (`System.Threading.Tasks.Dataflow`) and **Rx.NET**, using a notification scenario that fans messages out to Facebook, LINE and Telegram services.
@@ -24,7 +26,7 @@ The Task Parallel Library (TPL) provides dataflow components that make concurren
 | `GHLearning.EasyTPLDataflow.Infrastructure` | Service implementations and `PhoneUtensil` |
 | `GHLearning.EasyTPLDataflow.Application` | The dataflow handlers |
 | `GHLearning.EasyTPLDataflow.WebApi` | `TPLDataflowController`, `Program.cs` |
-| `test/*` | Infrastructure tests |
+| `test/*` | Application, infrastructure and Web API tests |
 
 ## Dataflow blocks
 
@@ -57,6 +59,8 @@ dotnet build
 dotnet test
 dotnet run --project src/GHLearning.EasyTPLDataflow.WebApi
 ```
+
+No external service is needed: the Facebook, LINE and Telegram services are replaced with substitutes.
 
 ## Sources
 

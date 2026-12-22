@@ -25,7 +25,9 @@ The README explains what this sample demonstrates, how it is organised and how t
   - `src/GHLearning.EasyTPLDataflow.Infrastructure/GHLearning.EasyTPLDataflow.Infrastructure.csproj` (library/app)
   - `src/GHLearning.EasyTPLDataflow.SharedKernel/GHLearning.EasyTPLDataflow.SharedKernel.csproj` (library/app)
   - `src/GHLearning.EasyTPLDataflow.WebApi/GHLearning.EasyTPLDataflow.WebApi.csproj` (web)
+  - `test/GHLearning.EasyTPLDataflow.ApplicationTests/GHLearning.EasyTPLDataflow.ApplicationTests.csproj` (tests)
   - `test/GHLearning.EasyTPLDataflow.InfrastructureTests/GHLearning.EasyTPLDataflow.InfrastructureTests.csproj` (tests)
+  - `test/GHLearning.EasyTPLDataflow.WebApiTests/GHLearning.EasyTPLDataflow.WebApiTests.csproj` (tests)
 
 ## Build and test
 
@@ -35,7 +37,9 @@ dotnet build
 dotnet test
 ```
 
-CI runs on GitHub Actions: `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
+Tests must stay isolated: never connect to a real Facebook, LINE, Telegram service or any other external service. Replace clients with substitutes or in-memory implementations. Keep line coverage at 80% or above, and make sure `dotnet build` succeeds without new warnings.
+
+CI runs on GitHub Actions: `.github/workflows/codecov.yml`, `.github/workflows/dotnet.yml`. Keep the `dotnet-version` in every workflow in line with the target framework.
 
 ## Conventions
 

@@ -1,5 +1,7 @@
 # ghlearning-easytpldataflow
 
+[![.NET](https://github.com/gordon-hung/ghlearning-easytpldataflow/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-easytpldataflow/actions/workflows/dotnet.yml) [![codecov](https://codecov.io/github/gordon-hung/ghlearning-easytpldataflow/graph/badge.svg)](https://codecov.io/github/gordon-hung/ghlearning-easytpldataflow)
+
 [English](README.md) | **繁體中文**
 
 示範 **TPL 資料流程程式庫**（`System.Threading.Tasks.Dataflow`）與 **Rx.NET** 的 Web API，以通知情境將訊息分送到 Facebook、LINE 與 Telegram 服務。
@@ -24,7 +26,7 @@
 | `GHLearning.EasyTPLDataflow.Infrastructure` | 服務實作與 `PhoneUtensil` |
 | `GHLearning.EasyTPLDataflow.Application` | 資料流程處理器 |
 | `GHLearning.EasyTPLDataflow.WebApi` | `TPLDataflowController`、`Program.cs` |
-| `test/*` | 基礎設施層測試 |
+| `test/*` | 應用層、基礎設施層與 Web API 測試 |
 
 ## 資料流程區塊
 
@@ -57,6 +59,8 @@ dotnet build
 dotnet test
 dotnet run --project src/GHLearning.EasyTPLDataflow.WebApi
 ```
+
+不需要外部服務：Facebook、LINE 與 Telegram 服務都換成替身。
 
 ## 資料來源
 

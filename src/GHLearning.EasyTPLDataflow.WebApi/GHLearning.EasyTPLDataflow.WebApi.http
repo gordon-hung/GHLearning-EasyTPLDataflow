@@ -1,6 +1,0 @@
-@GHLearning.EasyTPLDataflow.WebApi_HostAddress = http://localhost:5102
-
-GET {{GHLearning.EasyTPLDataflow.WebApi_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

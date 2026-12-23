@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\GHLearning.TPLDataflowSample.Core\GHLearning.TPLDataflowSample.Core.csproj" />
+    <ProjectReference Include="..\GHLearning.TPLDataflowSample.SharedKernel\GHLearning.TPLDataflowSample.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

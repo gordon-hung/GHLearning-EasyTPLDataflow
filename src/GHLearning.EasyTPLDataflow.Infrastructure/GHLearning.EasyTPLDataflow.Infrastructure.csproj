@@ -1,8 +1,0 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-  <ItemGroup>
-    <ProjectReference Include="..\GHLearning.EasyTPLDataflow.Core\GHLearning.EasyTPLDataflow.Core.csproj" />
-    <ProjectReference Include="..\GHLearning.EasyTPLDataflow.SharedKernel\GHLearning.EasyTPLDataflow.SharedKernel.csproj" />
-  </ItemGroup>
-
-</Project>
